@@ -12,7 +12,7 @@ What it does
 - removes data-wf-domain (webflow.js shows the Webflow badge when it points to *.webflow.io
   on another host); keeps data-wf-page / data-wf-site and webflow.js (interactions need them)
 - replaces the Google Fonts WebFont loader with self-hosted fonts (assets/fonts/fonts.css)
-- sets lang="hu"; fixes the template title/description left on the 404 page
+- fixes the home page mailto (info@katonamotors.com -> .hu); sets lang="hu"; fixes the template title/description left on the 404 page
 """
 import argparse
 import os
@@ -102,6 +102,8 @@ def clean_html(html):
                   '<link href="/assets/fonts/fonts.css" rel="stylesheet" type="text/css"/>', html,
                   flags=re.S)
     html = html.replace('<link href="https://cdn.prod.website-files.com" rel="preconnect"/>', "")
+    # the home page in Webflow links to the wrong address (.com instead of .hu)
+    html = html.replace("mailto:info@katonamotors.com", "mailto:info@katonamotors.hu")
     return html
 
 
