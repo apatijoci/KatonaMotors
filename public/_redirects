@@ -1,0 +1,13 @@
+# Leftover pages of the Webflow template (Autocar X) that were listed in the old Webflow sitemap.
+# They do not exist on the static site; send visitors and search engines to the home page.
+/old-home                    /  301
+/checkout                    /  301
+/order-confirmation          /  301
+/paypal-checkout             /  301
+/search                      /  301
+/packages                    /  301
+/packages-without-ecommerce  /  301
+/template-pages/*            /  301
+/extra-components/*          /  301
+/category/*                  /  301
+/product/*                   /  301
