@@ -12,7 +12,7 @@ What it does
 - removes data-wf-domain (webflow.js shows the Webflow badge when it points to *.webflow.io
   on another host); keeps data-wf-page / data-wf-site and webflow.js (interactions need them)
 - replaces the Google Fonts WebFont loader with self-hosted fonts (assets/fonts/fonts.css)
-- fixes the home page mailto (info@katonamotors.com -> .hu); sets lang="hu"; fixes the template title/description left on the 404 page
+- fixes the home page mailto (info@katonamotors.com -> .hu); sets lang="hu"; fixes the template title/description/og:image left on the 404 page
 """
 import argparse
 import os
@@ -82,7 +82,8 @@ def fix_404(html):
     """The 404 page still carries the Autocar X template's title/description."""
     t = "Az oldal nem található - Katona Motors"
     html = re.sub(r"<title>[^<]*</title>", f"<title>{t}</title>", html, count=1)
-    html = re.sub(r'<meta content="[^"]*" (name="description"|property="og:description"|name="twitter:description")/>',
+    html = re.sub(r'<meta content="[^"]*" (name="description"|property="og:description"|name="twitter:description"|'
+                  r'property="og:image"|name="twitter:image")/>',
                   "", html)
     html = re.sub(r'<meta content="[^"]*" (property="og:title"|name="twitter:title")/>',
                   rf'<meta content="{t}" \1/>', html)

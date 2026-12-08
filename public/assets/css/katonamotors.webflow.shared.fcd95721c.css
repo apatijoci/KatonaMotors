@@ -5780,7 +5780,7 @@ figcaption {
 }
 
 .section.hero-bg-image {
-  background-image: linear-gradient(90deg, #000, #00000029), url("/assets/684d8f35da33c11ee4c9301c_ChatGPT%20Image%20Jun%2014%2C%202025%20at%2005_02_11%20PM.png");
+  background-image: linear-gradient(90deg, #000, #00000029), url("/assets/684d8f35da33c11ee4c9301c_ChatGPT%20Image%20Jun%2014%2C%202025%20at%2005_02_11%20PM.webp");
   background-position: 0 0, 0%;
   background-repeat: repeat, no-repeat;
   background-size: auto, cover;
@@ -6658,7 +6658,7 @@ figcaption {
 
 .cta-section.cta-1 {
   background-color: var(--neutral--800);
-  background-image: linear-gradient(to right, #00000029, #000000c2 56%, #000000db), url("/assets/6849d6f3ded786e34bc4b621_cta-bg-image-1-autocar-webflow-ecommerce-template.jpg");
+  background-image: linear-gradient(to right, #00000029, #000000c2 56%, #000000db), url("/assets/6849d6f3ded786e34bc4b621_cta-bg-image-1-autocar-webflow-ecommerce-template.webp");
   background-position: 0 0, 100% 100%;
   background-size: auto, cover;
   padding-top: 166px;
@@ -6667,7 +6667,7 @@ figcaption {
 
 .cta-section.cta-2 {
   background-color: var(--neutral--800);
-  background-image: linear-gradient(to right, #000, #00000029), url("/assets/6849d6f3ded786e34bc4b635_cta-bg-image-2-autocar-webflow-ecommerce-template.jpg");
+  background-image: linear-gradient(to right, #000, #00000029), url("/assets/6849d6f3ded786e34bc4b635_cta-bg-image-2-autocar-webflow-ecommerce-template.webp");
   background-position: 0 0, 100% 100%;
   background-size: auto, cover;
   padding-top: 166px;
@@ -7484,7 +7484,7 @@ figcaption {
 }
 
 .contact-card-left.contact-home-page {
-  background-image: url("/assets/684f0f468541796f3c2f2bbc_contact_porsche.png");
+  background-image: url("/assets/684f0f468541796f3c2f2bbc_contact_porsche.webp");
   background-position: 50% 0;
   background-size: cover;
   border-style: none;
@@ -10817,7 +10817,7 @@ figcaption {
   }
 
   .section.hero-bg-image {
-    background-image: linear-gradient(to right, #000, #00000029), url("/assets/6849d6f3ded786e34bc4b60e_home-hero-mobile-bg-image-autocar-webflow-ecommerce-template.jpg");
+    background-image: linear-gradient(to right, #000, #00000029), url("/assets/6849d6f3ded786e34bc4b60e_home-hero-mobile-bg-image-autocar-webflow-ecommerce-template.webp");
     background-position: 0 0, 0%;
     margin-top: -96px;
     padding-top: 176px;
@@ -11006,7 +11006,7 @@ figcaption {
   }
 
   .cta-section.cta-1 {
-    background-image: linear-gradient(to right, #0009, #000000db), url("/assets/6849d6f3ded786e34bc4b621_cta-bg-image-1-autocar-webflow-ecommerce-template.jpg");
+    background-image: linear-gradient(to right, #0009, #000000db), url("/assets/6849d6f3ded786e34bc4b621_cta-bg-image-1-autocar-webflow-ecommerce-template.webp");
     background-position: 0 0, 0 100%;
     background-size: auto, cover;
     padding-top: 80px;
