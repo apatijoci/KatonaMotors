@@ -60,9 +60,14 @@
   }
 
   function removeAnalyticsCookies() {
-    var hosts = ['', location.hostname, '.' + location.hostname];
+    // A GA a legfelső beállítható domainre írja a sütit (pl. .katonamotors.hu,
+    // előnézeten .katonamotors.pages.dev), ezért minden szülődomainen törlünk.
+    var hosts = [''];
     var parts = location.hostname.split('.');
-    if (parts.length > 2) hosts.push('.' + parts.slice(-2).join('.'));
+    for (var i = 0; i < parts.length - 1; i++) {
+      var domain = parts.slice(i).join('.');
+      hosts.push(domain, '.' + domain);
+    }
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
       if (!/^_ga(_|$)|^_gid$|^_gat/.test(name)) return;
