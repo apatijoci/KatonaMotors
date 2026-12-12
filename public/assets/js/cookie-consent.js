@@ -96,6 +96,7 @@
 
     var settings = $('[flowappz-cookie-settings-wrapper="true"]');
     var sticky = $('[flowappz-cookie-consent-sticky-cookie-button="true"]');
+    if (sticky) sticky.style.zIndex = '998'; // a tartalom fölé, a sáv (999) alá
     var checkboxes = $all('[flowappz-cookie-choice]');
 
     function show(el, display) {
