@@ -12,6 +12,8 @@ What it does
 - removes data-wf-domain (webflow.js shows the Webflow badge when it points to *.webflow.io
   on another host); keeps data-wf-page / data-wf-site and webflow.js (interactions need them)
 - replaces the Google Fonts WebFont loader with self-hosted fonts (assets/fonts/fonts.css)
+- replaces the Flowappz cookie script and the unconditional gtag snippet with
+  assets/js/cookie-consent.js (GA only after consent)
 - fixes the home page mailto (info@katonamotors.com -> .hu); sets lang="hu"; fixes the template title/description/og:image left on the 404 page
 """
 import argparse
@@ -103,6 +105,12 @@ def clean_html(html):
                   '<link href="/assets/fonts/fonts.css" rel="stylesheet" type="text/css"/>', html,
                   flags=re.S)
     html = html.replace('<link href="https://cdn.prod.website-files.com" rel="preconnect"/>', "")
+    # Cookie consent: GA is loaded by assets/js/cookie-consent.js only after consent,
+    # so drop Webflow's unconditional gtag snippet and the Flowappz script.
+    html = re.sub(r'<!-- Google tag \(gtag\.js\) -->\s*<script async src="https://www\.googletagmanager\.com/gtag/js\?id=[^"]+"></script>\s*'
+                  r'<script>.*?gtag\(\'config\'[^<]*</script>', "", html, count=1, flags=re.S)
+    html = re.sub(r'<script src="https://cookie-consent-cdn-prod\.pages\.dev/[^"]+"[^>]*></script>',
+                  '<script src="/assets/js/cookie-consent.js" type="text/javascript"></script>', html)
     # the home page in Webflow links to the wrong address (.com instead of .hu)
     html = html.replace("mailto:info@katonamotors.com", "mailto:info@katonamotors.hu")
     return html
